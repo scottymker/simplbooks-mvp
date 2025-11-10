@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimplBooks - Reports</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-indigo-600">SimplBooks</h1>
+                    <div class="ml-10 flex space-x-8">
+                        <a href="simplbooks-mockup-dashboard.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            Dashboard
+                        </a>
+                        <a href="simplbooks-mockup-transactions.html" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
+                            Transactions
+                        </a>
+                        <a href="simplbooks-mockup-reports.html" class="border-b-2 border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 text-sm font-medium">
+                            Reports
+                        </a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                    <span class="bg-indigo-100 text-indigo-800 text-xs font-medium px-3 py-1 rounded-full">Starter Plan</span>
+                    <button class="ml-4 text-gray-400 hover:text-gray-600">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Header -->
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Reports & Analytics</h2>
+                <p class="text-sm text-gray-600 mt-1">Visual insights into your business performance</p>
+            </div>
+            <div class="flex space-x-3">
+                <select class="border border-gray-300 rounded-md px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option>Last 30 days</option>
+                    <option>Last 90 days</option>
+                    <option>Last 6 months</option>
+                    <option>Last 12 months</option>
+                    <option>This year</option>
+                    <option>All time</option>
+                </select>
+                <button class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-indigo-700 flex items-center">
+                    <svg class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Export for Accountant
+                </button>
+            </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Total Revenue</p>
+                        <p class="text-2xl font-bold text-gray-900">$12,823</p>
+                        <p class="text-sm text-green-600 mt-1 flex items-center">
+                            <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                            +18% vs last month
+                        </p>
+                    </div>
+                    <div class="p-3 bg-green-100 rounded-full">
+                        <svg class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Total Expenses</p>
+                        <p class="text-2xl font-bold text-gray-900">$1,745</p>
+                        <p class="text-sm text-gray-600 mt-1">14% of revenue</p>
+                    </div>
+                    <div class="p-3 bg-red-100 rounded-full">
+                        <svg class="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Net Profit</p>
+                        <p class="text-2xl font-bold text-green-600">$11,078</p>
+                        <p class="text-sm text-green-600 mt-1 flex items-center">
+                            <svg class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+                            </svg>
+                            86% margin
+                        </p>
+                    </div>
+                    <div class="p-3 bg-indigo-100 rounded-full">
+                        <svg class="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Tax Estimate</p>
+                        <p class="text-2xl font-bold text-gray-900">$3,847</p>
+                        <p class="text-sm text-gray-600 mt-1">30% effective rate</p>
+                    </div>
+                    <div class="p-3 bg-yellow-100 rounded-full">
+                        <svg class="h-6 w-6 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Revenue Trend Chart -->
+            <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Revenue Trend</h3>
+                    <select class="border border-gray-300 rounded-md px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option>Last 6 months</option>
+                        <option>Last 12 months</option>
+                        <option>This year</option>
+                    </select>
+                </div>
+                <div style="height: 300px;">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Expenses by Category Chart -->
+            <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Expenses by Category</h3>
+                    <span class="text-sm text-gray-600">This month</span>
+                </div>
+                <div style="height: 300px;">
+                    <canvas id="expensesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+            <!-- Revenue by Project -->
+            <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Revenue by Project</h3>
+                    <span class="text-sm text-gray-600">This month</span>
+                </div>
+                <div style="height: 300px;">
+                    <canvas id="projectRevenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Monthly Comparison -->
+            <div class="bg-white rounded-lg shadow border border-gray-200 p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-gray-900">Revenue vs Expenses</h3>
+                    <span class="text-sm text-gray-600">Last 6 months</span>
+                </div>
+                <div style="height: 300px;">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profit & Loss Statement -->
+        <div class="bg-white rounded-lg shadow border border-gray-200">
+            <div class="px-6 py-4 border-b border-gray-200">
+                <h3 class="text-lg font-semibold text-gray-900">Profit & Loss Statement</h3>
+                <p class="text-sm text-gray-600 mt-1">January 1 - January 31, 2025</p>
+            </div>
+            <div class="p-6">
+                <div class="space-y-4">
+                    <!-- Revenue Section -->
+                    <div>
+                        <div class="flex items-center justify-between py-2 font-semibold text-gray-900 border-b border-gray-200">
+                            <span>REVENUE</span>
+                            <span>$12,823.00</span>
+                        </div>
+                        <div class="ml-4 space-y-2 mt-2">
+                            <div class="flex items-center justify-between py-1 text-sm">
+                                <span class="text-gray-600">My SaaS Product</span>
+                                <span class="text-gray-900">$6,420.00</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1 text-sm">
+                                <span class="text-gray-600">Freelance Work</span>
+                                <span class="text-gray-900">$4,850.00</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1 text-sm">
+                                <span class="text-gray-600">Course Sales</span>
+                                <span class="text-gray-900">$1,553.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Expenses Section -->
+                    <div>
+                        <div class="flex items-center justify-between py-2 font-semibold text-gray-900 border-b border-gray-200">
+                            <span>EXPENSES</span>
+                            <span>$1,745.00</span>
+                        </div>
+                        <div class="ml-4 space-y-2 mt-2">
+                            <div class="flex items-center justify-between py-1 text-sm">
+                                <span class="text-gray-600">Tools/Software</span>
+                                <span class="text-gray-900">$847.45</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1 text-sm">
+                                <span class="text-gray-600">Marketing</span>
+                                <span class="text-gray-900">$650.00</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1 text-sm">
+                                <span class="text-gray-600">Contractor</span>
+                                <span class="text-gray-900">$0.00</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1 text-sm">
+                                <span class="text-gray-600">Fees</span>
+                                <span class="text-gray-900">$247.55</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Net Profit -->
+                    <div class="pt-4 border-t-2 border-gray-300">
+                        <div class="flex items-center justify-between py-2">
+                            <span class="text-lg font-bold text-gray-900">NET PROFIT</span>
+                            <span class="text-lg font-bold text-green-600">$11,078.00</span>
+                        </div>
+                        <div class="flex items-center justify-between py-1 text-sm text-gray-600">
+                            <span>Profit Margin</span>
+                            <span>86.4%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            // Revenue Trend Chart
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan'],
+                datasets: [{
+                    label: 'Revenue',
+                    data: [8200, 9100, 10500, 10800, 11200, 12823],
+                    borderColor: 'rgb(99, 102, 241)',
+                    backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Expenses by Category Chart
+        const expensesCtx = document.getElementById('expensesChart').getContext('2d');
+        new Chart(expensesCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Tools/Software', 'Marketing', 'Fees', 'Other'],
+                datasets: [{
+                    data: [847.45, 650, 247.55, 0],
+                    backgroundColor: [
+                        'rgb(147, 51, 234)',
+                        'rgb(59, 130, 246)',
+                        'rgb(156, 163, 175)',
+                        'rgb(251, 191, 36)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+
+        // Revenue by Project Chart
+        const projectRevenueCtx = document.getElementById('projectRevenueChart').getContext('2d');
+        new Chart(projectRevenueCtx, {
+            type: 'bar',
+            data: {
+                labels: ['My SaaS Product', 'Freelance Work', 'Course Sales'],
+                datasets: [{
+                    label: 'Revenue',
+                    data: [6420, 4850, 1553],
+                    backgroundColor: [
+                        'rgb(59, 130, 246)',
+                        'rgb(34, 197, 94)',
+                        'rgb(147, 51, 234)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Revenue vs Expenses Comparison Chart
+        const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+        new Chart(comparisonCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan'],
+                datasets: [
+                    {
+                        label: 'Revenue',
+                        data: [8200, 9100, 10500, 10800, 11200, 12823],
+                        backgroundColor: 'rgb(34, 197, 94)'
+                    },
+                    {
+                        label: 'Expenses',
+                        data: [1420, 1580, 1650, 1700, 1590, 1745],
+                        backgroundColor: 'rgb(239, 68, 68)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString();
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        }); // End DOMContentLoaded
+    </script>
+</body>
+</html>

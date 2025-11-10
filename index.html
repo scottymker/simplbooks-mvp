@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SimplBooks - Accounting Software That Doesn't Require an Accounting Degree</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .screenshot-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .screenshot-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .screenshot-card img {
+            transition: all 0.3s ease;
+        }
+
+        .screenshot-card:hover img {
+            transform: rotateY(5deg) rotateX(5deg);
+        }
+
+        .pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+
+        .blob {
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            filter: blur(40px);
+            animation: blob 7s infinite;
+        }
+
+        @keyframes blob {
+            0%, 100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold gradient-text">SimplBooks</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-700 hover:text-indigo-600 transition-colors">Features</a>
+                    <a href="#pricing" class="text-gray-700 hover:text-indigo-600 transition-colors">Pricing</a>
+                    <a href="#demo" class="text-gray-700 hover:text-indigo-600 transition-colors">Demo</a>
+                    <a href="#waitlist" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2 rounded-full hover:shadow-lg transition-all">
+                        Get Early Access
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 overflow-hidden">
+        <!-- Animated background blobs -->
+        <div class="absolute top-0 left-0 w-96 h-96 blob opacity-50"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 blob opacity-50" style="animation-delay: 2s;"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <div data-aos="fade-up" data-aos-duration="800">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full text-sm font-medium mb-6">
+                        🚀 Launching Soon - Join 200+ Indie Hackers on Waitlist
+                    </span>
+                </div>
+
+                <h1 class="text-5xl md:text-7xl font-black text-gray-900 mb-6 leading-tight" data-aos="fade-up" data-aos-delay="100">
+                    Accounting Software That<br/>
+                    <span class="gradient-text">Doesn't Require an</span><br/>
+                    <span class="gradient-text">Accounting Degree</span>
+                </h1>
+
+                <p class="text-xl md:text-2xl text-gray-600 mb-10 max-w-3xl mx-auto" data-aos="fade-up" data-aos-delay="200">
+                    Track income & expenses across 2-4 projects. Know what you'll owe in taxes.
+                    All without the QuickBooks headache. <span class="font-semibold">Built for indie hackers.</span>
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center" data-aos="fade-up" data-aos-delay="300">
+                    <a href="#waitlist" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-2xl transition-all transform hover:scale-105">
+                        Get Early Access - 50% Off Forever
+                    </a>
+                    <a href="#demo" class="bg-white text-gray-700 px-8 py-4 rounded-full text-lg font-semibold border-2 border-gray-200 hover:border-indigo-600 transition-all">
+                        View Live Demo →
+                    </a>
+                </div>
+
+                <p class="text-sm text-gray-500 mt-6" data-aos="fade-up" data-aos-delay="400">
+                    ✨ Early adopters get <strong>$9.50/month forever</strong> (50% off) • No credit card required
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="py-16 bg-white" id="problem">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 mb-6">
+                    If you're running multiple side projects,<br/>you've probably tried...
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Excel Spreadsheets</h3>
+                    <p class="text-gray-600 mb-4">Error-prone, manual hell, breaks when you sneeze</p>
+                    <span class="inline-block bg-red-200 text-red-800 px-4 py-1 rounded-full text-sm font-medium">❌ Not scalable</span>
+                </div>
+
+                <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="text-4xl mb-4">💸</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">QuickBooks</h3>
+                    <p class="text-gray-600 mb-4">Overkill for solopreneurs, $60/month, confusing AF</p>
+                    <span class="inline-block bg-red-200 text-red-800 px-4 py-1 rounded-full text-sm font-medium">❌ Too complex</span>
+                </div>
+
+                <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="text-4xl mb-4">🤷</div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Nothing</h3>
+                    <p class="text-gray-600 mb-4">Hope for the best at tax time, panic in April</p>
+                    <span class="inline-block bg-red-200 text-red-800 px-4 py-1 rounded-full text-sm font-medium">❌ IRS won't love this</span>
+                </div>
+            </div>
+
+            <div class="text-center mt-12" data-aos="fade-up" data-aos-delay="400">
+                <p class="text-2xl font-bold text-gray-900">SimplBooks is different.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Screenshots Section -->
+    <section class="py-20 bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50" id="demo">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Everything you need.<br/>Nothing you don't.
+                </h2>
+                <p class="text-xl text-gray-600">Specifically built for indie hackers running 2-4 income streams</p>
+            </div>
+
+            <!-- Dashboard Screenshot -->
+            <div class="mb-20" data-aos="fade-up" data-aos-delay="100">
+                <div class="text-center mb-8">
+                    <span class="inline-block bg-indigo-600 text-white px-6 py-2 rounded-full text-sm font-semibold mb-4">
+                        📊 DASHBOARD
+                    </span>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">See All Your Projects at a Glance</h3>
+                    <p class="text-gray-600 text-lg">Track revenue, expenses, and profit for each project + quarterly tax estimate</p>
+                </div>
+                <div class="screenshot-card bg-white rounded-2xl shadow-2xl overflow-hidden max-w-5xl mx-auto border-4 border-indigo-100">
+                    <img src="https://placehold.co/1200x800/e0e7ff/4f46e5?text=Dashboard+Screenshot" alt="SimplBooks Dashboard" class="w-full">
+                    <!-- You'll replace this with actual screenshot -->
+                </div>
+            </div>
+
+            <!-- Transactions Screenshot -->
+            <div class="mb-20" data-aos="fade-up" data-aos-delay="200">
+                <div class="text-center mb-8">
+                    <span class="inline-block bg-green-600 text-white px-6 py-2 rounded-full text-sm font-semibold mb-4">
+                        💰 TRANSACTIONS
+                    </span>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">Add Income & Expenses in 30 Seconds</h3>
+                    <p class="text-gray-600 text-lg">Simple form. No accounting jargon. CSV import included.</p>
+                </div>
+                <div class="screenshot-card bg-white rounded-2xl shadow-2xl overflow-hidden max-w-5xl mx-auto border-4 border-green-100">
+                    <img src="https://placehold.co/1200x800/d1fae5/10b981?text=Transactions+Screenshot" alt="SimplBooks Transactions" class="w-full">
+                    <!-- You'll replace this with actual screenshot -->
+                </div>
+            </div>
+
+            <!-- Reports Screenshot -->
+            <div class="mb-10" data-aos="fade-up" data-aos-delay="300">
+                <div class="text-center mb-8">
+                    <span class="inline-block bg-purple-600 text-white px-6 py-2 rounded-full text-sm font-semibold mb-4">
+                        📈 REPORTS
+                    </span>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">Charts That Actually Make Sense</h3>
+                    <p class="text-gray-600 text-lg">Export everything for your accountant with one click</p>
+                </div>
+                <div class="screenshot-card bg-white rounded-2xl shadow-2xl overflow-hidden max-w-5xl mx-auto border-4 border-purple-100">
+                    <img src="https://placehold.co/1200x800/e9d5ff/9333ea?text=Reports+Screenshot" alt="SimplBooks Reports" class="w-full">
+                    <!-- You'll replace this with actual screenshot -->
+                </div>
+            </div>
+
+            <div class="text-center mt-16" data-aos="fade-up" data-aos-delay="400">
+                <a href="simplbooks-mockup-dashboard.html" target="_blank" class="inline-flex items-center text-indigo-600 hover:text-indigo-800 text-lg font-semibold">
+                    Try the Interactive Demo →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white" id="features">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Built for indie hackers,<br/>not Fortune 500 companies
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Multi-Project Tracking</h3>
+                    <p class="text-gray-600">Track SaaS, freelance, courses, etc. separately. See P&L per project instantly.</p>
+                </div>
+
+                <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Tax Estimates</h3>
+                    <p class="text-gray-600">Know exactly what to set aside each quarter. No surprises in April.</p>
+                </div>
+
+                <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-purple-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">CSV Import</h3>
+                    <p class="text-gray-600">Upload bank statements, Stripe exports. Bulk import in seconds.</p>
+                </div>
+
+                <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Visual Reports</h3>
+                    <p class="text-gray-600">Charts you actually understand. No accounting degree required.</p>
+                </div>
+
+                <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="500">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">30-Second Entry</h3>
+                    <p class="text-gray-600">Add transactions in seconds. No complex forms or workflows.</p>
+                </div>
+
+                <div class="feature-card bg-white border-2 border-gray-200 rounded-2xl p-8" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6 text-pink-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Export for Accountant</h3>
+                    <p class="text-gray-600">One-click CSV export. Your CPA will love you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-20 bg-gradient-to-br from-gray-50 to-gray-100" id="pricing">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    Simple pricing.<br/>No surprises.
+                </h2>
+                <p class="text-xl text-gray-600">Early adopters get 50% off forever</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Free Tier -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border-2 border-gray-200" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Free</h3>
+                    <p class="text-gray-600 mb-6">For testing it out</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-black text-gray-900">$0</span>
+                        <span class="text-gray-600">/month</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-600">1 project</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-600">50 transactions/month</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-600">Basic reports</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gray-200 text-gray-700 py-3 rounded-full font-semibold hover:bg-gray-300 transition-colors">
+                        Start Free
+                    </button>
+                </div>
+
+                <!-- Starter Tier - POPULAR -->
+                <div class="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl shadow-2xl p-8 border-4 border-indigo-400 transform scale-105" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="text-2xl font-bold text-white">Starter</h3>
+                        <span class="bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full text-xs font-bold">POPULAR</span>
+                    </div>
+                    <p class="text-indigo-100 mb-6">For most indie hackers</p>
+                    <div class="mb-6">
+                        <div class="flex items-baseline">
+                            <span class="text-2xl font-bold text-indigo-200 line-through mr-2">$19</span>
+                            <span class="text-5xl font-black text-white">$9.50</span>
+                        </div>
+                        <span class="text-indigo-100">/month • 50% off forever</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-300 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-white font-medium">3 projects</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-300 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-white font-medium">Unlimited transactions</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-300 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-white font-medium">Tax estimates</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-300 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-white font-medium">CSV import</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-300 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-white font-medium">All reports</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-white text-indigo-600 py-3 rounded-full font-bold hover:bg-gray-100 transition-colors">
+                        Get Early Access
+                    </button>
+                    <p class="text-indigo-100 text-xs text-center mt-3">⚡ Limited to first 100 users</p>
+                </div>
+
+                <!-- Pro Tier -->
+                <div class="bg-white rounded-2xl shadow-lg p-8 border-2 border-gray-200" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Pro</h3>
+                    <p class="text-gray-600 mb-6">For power users</p>
+                    <div class="mb-6">
+                        <div class="flex items-baseline">
+                            <span class="text-2xl font-bold text-gray-400 line-through mr-2">$39</span>
+                            <span class="text-4xl font-black text-gray-900">$19.50</span>
+                        </div>
+                        <span class="text-gray-600">/month • 50% off forever</span>
+                    </div>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-900 font-medium">Unlimited projects</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-900 font-medium">Everything in Starter</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-900 font-medium">AI categorization</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-900 font-medium">Receipt scanning</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 text-green-500 mr-2 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span class="text-gray-900 font-medium">Priority support</span>
+                        </li>
+                    </ul>
+                    <button class="w-full bg-indigo-600 text-white py-3 rounded-full font-semibold hover:bg-indigo-700 transition-colors">
+                        Get Early Access
+                    </button>
+                </div>
+            </div>
+
+            <p class="text-center text-gray-600 mt-12" data-aos="fade-up" data-aos-delay="400">
+                💳 No credit card required for early access • 7-day money-back guarantee
+            </p>
+        </div>
+    </section>
+
+    <!-- Social Proof / Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+                    What indie hackers are saying
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 rounded-2xl p-8 border-2 border-gray-200" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"Finally, accounting software that doesn't make me want to throw my laptop. I track my SaaS, freelance work, and course sales all in one place. Tax time is no longer scary."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold mr-3">JM</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Jake M.</p>
+                            <p class="text-sm text-gray-600">Solo SaaS Founder</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-8 border-2 border-gray-200" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"QuickBooks was $60/mo and I used maybe 10% of it. SimplBooks is exactly what I need for $9.50. The tax estimates alone are worth it."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center text-white font-bold mr-3">SC</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">Sarah C.</p>
+                            <p class="text-sm text-gray-600">Freelance Designer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-2xl p-8 border-2 border-gray-200" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex items-center mb-4">
+                        <div class="flex text-yellow-400">
+                            ⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"I was using a spreadsheet and it was a mess. SimplBooks takes 30 seconds to add a transaction. My accountant loves the export feature."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold mr-3">DL</div>
+                        <div>
+                            <p class="font-semibold text-gray-900">David L.</p>
+                            <p class="text-sm text-gray-600">Course Creator</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 gradient-bg text-white" id="waitlist">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-4xl md:text-6xl font-black mb-6" data-aos="fade-up">
+                Ready to stop hating<br/>your accounting?
+            </h2>
+            <p class="text-xl md:text-2xl mb-10 text-indigo-100" data-aos="fade-up" data-aos-delay="100">
+                Join 200+ indie hackers on the waitlist. Launching in 6 weeks.
+            </p>
+
+            <div class="max-w-md mx-auto" data-aos="fade-up" data-aos-delay="200">
+                <form class="flex flex-col sm:flex-row gap-3">
+                    <input type="email" placeholder="Enter your email" class="flex-1 px-6 py-4 rounded-full text-gray-900 focus:outline-none focus:ring-4 focus:ring-white/50" required>
+                    <button type="submit" class="bg-white text-indigo-600 px-8 py-4 rounded-full font-bold hover:bg-gray-100 transition-all transform hover:scale-105 whitespace-nowrap">
+                        Get 50% Off Forever
+                    </button>
+                </form>
+                <p class="text-sm text-indigo-100 mt-4">
+                    ✨ Early access starts in 6 weeks • First 100 users get lifetime 50% discount
+                </p>
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center" data-aos="fade-up" data-aos-delay="300">
+                <div>
+                    <div class="text-4xl font-black mb-2">$9.50</div>
+                    <div class="text-indigo-100">vs $60 for QuickBooks</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-black mb-2">30 sec</div>
+                    <div class="text-indigo-100">to add a transaction</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-black mb-2">0</div>
+                    <div class="text-indigo-100">accounting degrees required</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-4 gradient-text">SimplBooks</h3>
+                    <p class="text-sm">Accounting software that doesn't require an accounting degree.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Product</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#features" class="hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#pricing" class="hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#demo" class="hover:text-white transition-colors">Demo</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://github.com/scottymker/simplbooks-mvp" target="_blank" class="hover:text-white transition-colors">GitHub</a></li>
+                        <li><a href="https://twitter.com/yourhandle" class="hover:text-white transition-colors">Twitter</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm">
+                <p>&copy; 2025 SimplBooks. Built by indie hackers, for indie hackers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize AOS (Animate On Scroll)
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Email form submission (placeholder)
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            alert('Thanks for joining the waitlist! We\'ll email you at ' + email + ' when we launch.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
